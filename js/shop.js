@@ -50,8 +50,8 @@
     const grid = AMI.$("#product-grid"); if (!grid) return;
     const chips = AMI.$("#cat-chips"), flt = AMI.$("#flt-chips"), search = AMI.$("#shop-search"), sort = AMI.$("#shop-sort"), count = AMI.$("#result-count"), more = AMI.$("#load-more");
     const hasSales = Object.keys(cfg.salesData).length > 0;
-    chips.innerHTML = `<button class="chip" data-value="all" type="button">All Products</button>` + Object.entries(D.productCategories).map(([k, v]) => `<button class="chip" data-value="${k}" type="button">${AMI.esc(v.label)}</button>`).join("");
-    flt.innerHTML = [["all", "Everything"], ["featured", "Featured"], ["new", "Newest"], ["sale", "On sale"], ...(hasSales ? [["best", "Best selling"]] : [])].map(([v, l]) => `<button class="chip" data-value="${v}" type="button">${l}</button>`).join("");
+    chips.innerHTML = `<button class="chip" data-value="all" type="button">All Products</button>` + Object.entries(D.productCategories).filter(([k]) => D.products.some(x => x.category === k)).map(([k, v]) => `<button class="chip" data-value="${k}" type="button">${AMI.esc(v.label)}</button>`).join("");
+    flt.innerHTML = [["all", "Everything"], ["featured", "Featured"], ["new", "Newest"], ...(D.products.some(x => x.sale) ? [["sale", "On sale"]] : []), ...(hasSales ? [["best", "Best selling"]] : [])].map(([v, l]) => `<button class="chip" data-value="${v}" type="button">${l}</button>`).join("");
     const st = { cat: AMI.param("cat") || "all", flt: AMI.param("filter") || "all", q: AMI.param("q") || "" };
     search.value = st.q;
     const pager = AMI.pager(9, (list, reset) => { grid.innerHTML = list.map(AMI.productCard).join(""); AMI.observeReveal(grid); }, more);
@@ -97,7 +97,7 @@
       <div style="margin-top:56px;max-width:820px"><h2>Customer FAQs</h2>${p.faq.map(f => `<details class="acc"><summary>${AMI.esc(f.q)}${ic("plus")}</summary><div class="acc-body"><p>${AMI.esc(f.a)}</p></div></details>`).join("")}</div>`;
     root.addEventListener("click", e => { const t = e.target.closest("[data-g]"); if (!t) return; const m = AMI.$("#g-main"); m.src = t.dataset.g; m.alt = `${p.name} — preview ${t.dataset.i}`; AMI.$$(".thumbs button", root).forEach(b => b.classList.toggle("active", b === t)); });
     const rel = D.products.filter(x => x.id !== p.id).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 4);
-    AMI.$("#related").innerHTML = rel.map(AMI.productCard).join(""); AMI.observeReveal(); AMI.lazy();
+    AMI.$("#related").innerHTML = rel.map(AMI.productCard).join(""); if (!rel.length) AMI.$("#related").parentElement.hidden = true; AMI.observeReveal(); AMI.lazy();
     // structured data: breadcrumb always; Product/Offer ONLY for real, purchasable products
     const ld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Home", "index.html"], ["Digital Shop", "shop.html"], [p.name, `product.html?id=${p.id}`]].map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: `${cfg.siteUrl}/${u}` })) }];
     if (p.available && !p.demo && typeof p.price === "number") ld.push({ "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.short, image: new URL(p.image, location.href).href, brand: { "@type": "Brand", name: cfg.siteName }, offers: typeof p.price !== "number" ? undefined : { "@type": "Offer", price: p.price, priceCurrency: cfg.currency, availability: "https://schema.org/InStock", url: `${cfg.siteUrl}/product.html?id=${p.id}` } });

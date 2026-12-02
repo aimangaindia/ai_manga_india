@@ -41,7 +41,7 @@ window.AMI_CONFIG = {
   razorpayKeyId: "",                             // PUBLIC key id only (rzp_live_xxx). Secret stays on the server.
 
   // Demo discount codes. Client-side codes can be bypassed, so the server must re-validate in production.
-  coupons: { WELCOME10: { type: "percent", value: 10, label: "10% off (demo code)" } },
+  coupons: {},
 
   // Real sales data hides/shows the "Best selling" filter. Keep empty until you have verified sales.
   salesData: {},

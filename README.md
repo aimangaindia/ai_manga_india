@@ -17,7 +17,7 @@ Pure **HTML5 + CSS3 + vanilla JavaScript (ES6+)** — no frameworks, no build st
 | Forms: validation, honeypot + time-trap spam protection, honest success/error states | ✅ working — **needs a form endpoint to actually deliver** |
 | Payments & protected downloads | ⚙️ **front-end prepared only** — needs a backend (see roadmap). Checkout is deliberately disabled; nothing is ever simulated. |
 | Accounts, orders, admin dashboard | ❌ not in a static site — structure/preview only (see roadmap) |
-| Products, portfolio images, contact details | 🟡 **demonstration/placeholder content**, clearly labelled "Demo" |
+| Products, portfolio images, contact details | ✅ real content only: the demo shop products and demo portfolio items have been removed |
 
 ## Project structure
 
@@ -210,3 +210,7 @@ Safety: server-side validation, honeypot field, same-site origin check, 20 KB bo
 4. Connect the forms by setting, in `js/config.js`: `contactFormEndpoint: "/api/inquiry"` and `newsletterEndpoint: "/api/subscribe"`. Until you do this the site keeps its current honest "not connected, use email" behaviour.
 
 Test locally without sending email: `python3 tools/test_api.py`. Payments, orders and downloads are still not built; see the roadmap above.
+
+
+## Demo content removed
+All demo/sample content is gone: the 12 sample shop products (and their placeholder images), the demo discount code and every "Demo" notice. The shop now lists only the real **AI Illustration Package**; empty shop categories and the empty "Related products" block are hidden automatically. Add new products in `js/data.js → products` (they default to `demo: true`, so set `demo: false, available: true` for a real one).

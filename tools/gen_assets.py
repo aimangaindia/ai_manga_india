@@ -177,12 +177,7 @@ PORTFOLIO = [
     ("p-fantasy-realm", "mountain", "aurora"), ("p-cyber-poster", "poster", "cyan"), ("p-thumb-kit", "grid", "ember"),
     ("p-manga-burst", "manga", "violet"), ("p-city-3d", "city", "steel"), ("p-spirit-gate", "portal", "sunset"),
 ]
-PRODUCTS = [
-    ("cinematic-broll", "mountain", "violet"), ("loop-backgrounds", "waves", "cyan"), ("prompt-starter", "orb", "violet"),
-    ("prompt-cinematic", "portal", "ember"), ("character-prompts", "orb", "sunset"), ("manga-backgrounds", "manga", "violet"),
-    ("character-sheets", "manga", "steel"), ("thumbnail-kit", "grid", "ember"), ("social-templates", "grid", "cyan"),
-    ("poster-pack", "poster", "violet"), ("fantasy-wallpapers", "mountain", "aurora"), ("ad-script-pack", "poster", "sunset"),
-]
+PRODUCTS = []  # demo shop products were removed; add (id, shape, palette) here only for new placeholders
 for i, (n, s, p) in enumerate(PORTFOLIO):
     make(IMG, n, s, p, 100 + i)
 ALT = [("waves", "cyan"), ("orb", "ember"), ("grid", "aurora"), ("mountain", "steel"), ("portal", "violet"), ("city", "sunset")]
