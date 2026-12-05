@@ -25,13 +25,13 @@
       <nav aria-label="Primary"><ul class="nav-links">${LINKS.map(l => `<li><a href="${l[1]}"${current(l)}>${l[0]}</a></li>`).join("")}</ul></nav>
       <div class="nav-actions">
         <button class="icon-btn" id="open-search" type="button" aria-label="Search">${ic("search")}</button>
-        <a class="btn btn-primary btn-sm btn-start" href="contact.html">Start a Project</a>
+        <a class="btn btn-primary btn-sm btn-start" href="contact.html" data-order data-kind="project" data-item="a new project">Start a Project</a>
         <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
       </div></div></header>
     <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
       ${LINKS.map(l => `<a class="m-link" href="${l[1]}"${current(l)}>${l[0]}</a>`).join("")}
       <a class="m-link" href="faq.html">FAQ</a><a class="m-link" href="account.html">My Account</a>
-      <a class="btn btn-primary" href="contact.html">Start a Project</a>
+      <a class="btn btn-primary" href="contact.html" data-order data-kind="project" data-item="a new project">Start a Project</a>
       <div class="socials" style="margin-top:24px">${socialLinks()}</div>
     </div>
     <div class="modal search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true">

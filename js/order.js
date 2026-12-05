@@ -9,7 +9,7 @@
   const profiles = () => ((AMI.cfg && AMI.cfg.socialProfiles) || []).map(p => ({ ...p, href: clean(p.url) })).filter(p => p.href);
 
   const message = o => {
-    const verb = { buy: "I'd like to buy", custom: "I'd like a customised version of", service: "I'd like to request" }[o.kind] || "I'd like to order";
+    const verb = { buy: "I'd like to buy", custom: "I'd like a customised version of", service: "I'd like to request", project: "I'd like to discuss" }[o.kind] || "I'd like to order";
     return `Hi AI MANGA INDIA! ${verb}: ${o.item}${o.price ? ` (${o.price})` : ""}.\nPage: ${o.url}\nPlease share the next steps.`;
   };
 
@@ -41,6 +41,16 @@
     };
     AMI.openLayer(modal);
   };
+
+  /* sticky "Start a Project" bar for phones (CSS shows it only on small screens; hidden on the contact page) */
+  const sticky = () => {
+    if (document.querySelector(".sticky-cta") || /contact\.html$|\/contact\/?$/.test(location.pathname)) return;
+    const bar = document.createElement("div"); bar.className = "sticky-cta"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Start a project");
+    bar.innerHTML = `<button class="btn btn-primary" type="button" data-order data-kind="project" data-item="a new project">Start a Project</button><a class="btn btn-ghost" data-sticky-mail href="mailto:">Email</a>`;
+    document.body.appendChild(bar); document.body.classList.add("has-sticky-cta");
+    const cfg = AMI.cfg || window.AMI_CONFIG; if (cfg && cfg.contactEmail) bar.querySelector("[data-sticky-mail]").href = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Project inquiry")}`;
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sticky); else sticky();
 
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-order]"); if (!b) return;

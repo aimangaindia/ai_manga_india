@@ -132,3 +132,11 @@
 }
 /* landscape tablets / touch laptops (two-column hero, narrow visual column): shorter 4:3 video stage above a 2-column grid */
 @media (min-width: 961px) { .h3-portrait { aspect-ratio: 4 / 3; width: 100%; } }
+
+/* phones: homepage lists become swipe rows (much shorter page); QR posters are pointless on a phone */
+@media (max-width: 760px) {
+  #home-services, #home-portfolio, #home-videos { display: flex !important; overflow-x: auto; gap: 14px; scroll-snap-type: x mandatory; padding: 4px 16px 14px; margin: 0 -16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  #home-services::-webkit-scrollbar, #home-portfolio::-webkit-scrollbar, #home-videos::-webkit-scrollbar { display: none; }
+  #home-services > *, #home-portfolio > *, #home-videos > * { flex: 0 0 82%; scroll-snap-align: center; opacity: 1 !important; transform: none !important; }
+  #social-section { display: none; }
+}

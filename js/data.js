@@ -151,7 +151,7 @@ window.AMI_DATA = (() => {
 
   const faqs = [
     { q: "What services does AI MANGA INDIA offer?", a: "AI video production and animation, AI video advertising, graphic design and visual branding, digital art and illustration, manga, anime and character design, custom creative services, and creative packages for businesses and content creators. We also sell downloadable digital assets in the Digital Shop." },
-    { q: "How can I order a custom AI video?", a: "Use the Contact page to send a project inquiry with your idea, budget and any reference links. We review it and reply with questions or a proposal." },
+    { q: "How can I order a custom AI video?", a: "Tap Start a Project and choose an app (YouTube, Instagram, Facebook, LinkedIn) or email, and send your idea, budget and any reference links. You can also use the Contact page form. We review it and reply with questions or a proposal." },
     { q: "Can I request a custom advertisement?", a: "Yes. Choose “AI Video Advertisements” on the inquiry form and describe your product and audience." },
     { q: "What digital products are available?", a: "The shop is organised into video assets, graphic design assets, digital art assets and creative resources (prompt collections, templates, script packs and guides). Products currently shown are samples until marked available." },
     { q: "How do digital downloads work?", a: "This website doesn't take payments. Tap Buy Now on a product, choose how to contact us, and we'll agree price, customisation and delivery with you directly, then send the files." },
@@ -159,7 +159,7 @@ window.AMI_DATA = (() => {
     { q: "Can I use purchased assets commercially?", a: "Each product states its licence. Most allow use in your own projects, including commercial ones; none allow reselling or redistributing the files. See the License Policy." },
     { q: "Are refunds available for digital products?", a: "Because digital files can't be returned, refunds are limited — see the Refund Policy. If a file is faulty or not as described, contact us and we'll fix it or refund you." },
     { q: "How long does a custom project take?", a: "It depends on length and complexity. We give a realistic estimate in your proposal rather than a fixed promise up front." },
-    { q: "How can I contact AI MANGA INDIA?", a: "Use the Contact page form or email us. Contact details are on the Contact page." }
+    { q: "How can I contact AI MANGA INDIA?", a: "Tap Start a Project and choose the app you prefer, or email us. All contact options are also on the Contact page." }
   ];
 
   const capabilities = ["AI VIDEO PRODUCTION", "AI ADVERTISING", "DIGITAL ART", "GRAPHIC DESIGN", "AI STORYTELLING"];
