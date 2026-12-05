@@ -36,6 +36,6 @@
     }
 
     // 5) Email line under the final call to action
-    document.querySelectorAll("[data-home-email]").forEach(a => { if (cfg.contactEmail) { a.href = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Project inquiry")}`; a.textContent = cfg.contactEmail; } });
+    document.querySelectorAll("[data-home-email]").forEach(a => { if (cfg.contactEmail) { a.href = AMI.gmail(cfg.contactEmail, "Project inquiry", ""); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = cfg.contactEmail; } });
   });
 })();

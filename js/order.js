@@ -22,14 +22,14 @@
       modal = document.createElement("div"); modal.className = "modal order-modal"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-labelledby", "order-h");
       document.body.appendChild(modal);
     }
-    const mail = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Order: " + o.item)}&body=${encodeURIComponent(msg)}`;
+    const mail = AMI.gmail(cfg.contactEmail, "Order: " + o.item, msg);
     modal.innerHTML = `<div class="modal-backdrop" data-close></div>
       <div class="modal-dialog order-dialog"><button class="icon-btn modal-close" type="button" data-close aria-label="Close">${AMI.icon("x")}</button>
         <div class="order-body"><span class="eyebrow">Order &amp; customise</span><h2 id="order-h">Choose how to contact us</h2>
           <p class="order-item"><strong>${AMI.esc(o.item)}</strong>${o.price ? ` · ${AMI.esc(o.price)}` : ""}</p>
           <p class="order-note">No payment is taken on this website. Pick an app below. We copy a ready message for you — paste it in the chat, and we'll confirm price, customisation and delivery with you directly.</p>
           <div class="order-apps">${list.map(p => `<a class="order-app" href="${AMI.esc(p.href)}" target="_blank" rel="noopener noreferrer" data-app="${AMI.esc(p.name)}"><span class="order-ico">${AMI.icon(p.icon || p.id)}</span><span>${AMI.esc(p.name)}</span></a>`).join("")}
-            <a class="order-app" href="${AMI.esc(mail)}" data-app="Email"><span class="order-ico">${AMI.icon("mail")}</span><span>Email</span></a>${cfg.contactPhone ? `<a class="order-app" href="https://wa.me/${AMI.esc(cfg.contactPhone.replace(/\D/g, ""))}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" data-app="WhatsApp"><span class="order-ico">${AMI.icon("whatsapp")}</span><span>WhatsApp</span></a>` : ""}${cfg.contactPhone ? `<a class="order-app" href="tel:${AMI.esc(cfg.contactPhone)}" data-app="Call"><span class="order-ico">${AMI.icon("phone")}</span><span>Call</span></a>` : ""}</div>
+            <a class="order-app" href="${AMI.esc(mail)}" target="_blank" rel="noopener noreferrer" data-app="Email"><span class="order-ico">${AMI.icon("mail")}</span><span>Email</span></a>${cfg.contactPhone ? `<a class="order-app" href="https://wa.me/${AMI.esc(cfg.contactPhone.replace(/\D/g, ""))}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" data-app="WhatsApp"><span class="order-ico">${AMI.icon("whatsapp")}</span><span>WhatsApp</span></a>` : ""}${cfg.contactPhone ? `<a class="order-app" href="tel:${AMI.esc(cfg.contactPhone)}" data-app="Call"><span class="order-ico">${AMI.icon("phone")}</span><span>Call</span></a>` : ""}</div>
           <label class="order-msg-label" for="order-msg">Your message</label>
           <textarea id="order-msg" class="order-msg" readonly rows="4">${AMI.esc(msg)}</textarea>
           <div class="flex"><button class="btn btn-ghost btn-sm" type="button" data-copy-order>Copy message</button><a class="btn btn-ghost btn-sm" href="contact.html?topic=${encodeURIComponent(o.item)}">Use the inquiry form</a></div>
@@ -50,7 +50,7 @@
     bar.innerHTML = `<button class="btn btn-primary" type="button" data-order data-kind="project" data-item="a new project">Start a Project</button><a class="btn btn-ghost" data-sticky-mail href="mailto:">Email</a><a class="btn btn-ghost" data-sticky-call href="https://wa.me/" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>`;
     document.body.appendChild(bar); document.body.classList.add("has-sticky-cta");
     const cfg = AMI.cfg || window.AMI_CONFIG; if (cfg && cfg.contactPhone) { const c = bar.querySelector("[data-sticky-call]"); c.href = "https://wa.me/" + cfg.contactPhone.replace(/\D/g, "") + "?text=" + encodeURIComponent("Hi AI MANGA INDIA! I'd like to discuss a new project."); c.hidden = false; }
-    if (cfg && cfg.contactEmail) bar.querySelector("[data-sticky-mail]").href = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Project inquiry")}`;
+    if (cfg && cfg.contactEmail) { const a = bar.querySelector("[data-sticky-mail]"); a.href = AMI.gmail(cfg.contactEmail, "Project inquiry", ""); a.target = "_blank"; a.rel = "noopener noreferrer"; }
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sticky); else sticky();
 

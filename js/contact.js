@@ -54,7 +54,7 @@
       if (!cfg.contactFormEndpoint) {
         const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\nBrand: ${data.brand || "-"}\nService: ${data.service}\nBudget: ${data.budget || "-"}\nDeadline: ${data.deadline || "-"}\nLinks: ${data.links || "-"}\n\n${data.message}`);
         show(status, "warn", `<strong>Not sent yet.</strong> The inquiry form isn't connected to a form service, so nothing has been delivered. Your details are valid — send them by email instead:
-          <div class="flex" style="margin-top:12px"><a class="btn btn-primary btn-sm" href="mailto:${AMI.esc(cfg.contactEmail)}?subject=${encodeURIComponent("Project inquiry: " + data.service)}&body=${body}">${ic("mail")} Email this inquiry</a></div>`);
+          <div class="flex" style="margin-top:12px"><a class="btn btn-primary btn-sm" href="${AMI.esc(AMI.gmail(cfg.contactEmail, "Project inquiry: " + data.service, decodeURIComponent(body)))}" target="_blank" rel="noopener noreferrer">${ic("mail")} Email this inquiry</a></div>`);
         return;
       }
       if (throttled("ami_last_inquiry")) { show(status, "err", "Please wait a moment before sending another inquiry."); return; }
@@ -88,7 +88,7 @@
   AMI.onReady(() => {
     inquiry(); newsletter();
     AMI.$$("[data-email]").forEach(a => { a.href = `mailto:${cfg.contactEmail}`; a.textContent = cfg.contactEmail; });
-    AMI.$$("[data-email-btn]").forEach(a => { a.href = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Project inquiry")}`; });
+    AMI.$$("[data-email-btn]").forEach(a => { a.href = AMI.gmail(cfg.contactEmail, "Project inquiry", ""); a.target = "_blank"; a.rel = "noopener noreferrer"; });
     AMI.$$("[data-copy-email]").forEach(b => b.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(cfg.contactEmail); AMI.toast("Email copied", "success"); }
       catch { AMI.toast(cfg.contactEmail, "info"); }

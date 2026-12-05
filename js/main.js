@@ -10,6 +10,8 @@
   AMI.$$ = (s, r = document) => [...r.querySelectorAll(s)];
   AMI.onReady = fn => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", fn) : fn());
   AMI.debounce = (fn, ms = 200) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+  // Opens Gmail's compose window addressed to the studio (works in the Gmail app on phones and in the browser on desktop).
+  AMI.gmail = (to, subject, body) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject || "")}&body=${encodeURIComponent(body || "")}`;
   AMI.esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = new Intl.NumberFormat(AMI.cfg.locale, { style: "currency", currency: AMI.cfg.currency, maximumFractionDigits: 2 });
   AMI.money = n => money.format(n).replace(/\.00$/, "");
