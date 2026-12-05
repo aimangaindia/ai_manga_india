@@ -29,13 +29,14 @@
           <p class="order-item"><strong>${AMI.esc(o.item)}</strong>${o.price ? ` · ${AMI.esc(o.price)}` : ""}</p>
           <p class="order-note">No payment is taken on this website. Pick an app below. We copy a ready message for you — paste it in the chat, and we'll confirm price, customisation and delivery with you directly.</p>
           <div class="order-apps">${list.map(p => `<a class="order-app" href="${AMI.esc(p.href)}" target="_blank" rel="noopener noreferrer" data-app="${AMI.esc(p.name)}"><span class="order-ico">${AMI.icon(p.icon || p.id)}</span><span>${AMI.esc(p.name)}</span></a>`).join("")}
-            <a class="order-app" href="${AMI.esc(mail)}" data-app="Email"><span class="order-ico">${AMI.icon("mail")}</span><span>Email</span></a></div>
+            <a class="order-app" href="${AMI.esc(mail)}" data-app="Email"><span class="order-ico">${AMI.icon("mail")}</span><span>Email</span></a>${cfg.contactPhone ? `<a class="order-app" href="tel:${AMI.esc(cfg.contactPhone)}" data-app="Call"><span class="order-ico">${AMI.icon("phone")}</span><span>Call</span></a>` : ""}</div>
           <label class="order-msg-label" for="order-msg">Your message</label>
           <textarea id="order-msg" class="order-msg" readonly rows="4">${AMI.esc(msg)}</textarea>
           <div class="flex"><button class="btn btn-ghost btn-sm" type="button" data-copy-order>Copy message</button><a class="btn btn-ghost btn-sm" href="contact.html?topic=${encodeURIComponent(o.item)}">Use the inquiry form</a></div>
         </div></div>`;
     modal.onclick = async e => {
       const app = e.target.closest("[data-app]");
+      if (app && app.dataset.app === "Call") return;
       if (app) { const ok = await copy(msg); AMI.toast(ok ? `Message copied — paste it in ${app.dataset.app}` : `Opening ${app.dataset.app}`, "success"); return; }
       if (e.target.closest("[data-copy-order]")) { const ok = await copy(msg); if (!ok) AMI.$("#order-msg", modal).select(); AMI.toast(ok ? "Message copied" : "Press Ctrl/Cmd + C to copy", ok ? "success" : "info"); }
     };
@@ -46,9 +47,10 @@
   const sticky = () => {
     if (document.querySelector(".sticky-cta") || /contact\.html$|\/contact\/?$/.test(location.pathname)) return;
     const bar = document.createElement("div"); bar.className = "sticky-cta"; bar.setAttribute("role", "region"); bar.setAttribute("aria-label", "Start a project");
-    bar.innerHTML = `<button class="btn btn-primary" type="button" data-order data-kind="project" data-item="a new project">Start a Project</button><a class="btn btn-ghost" data-sticky-mail href="mailto:">Email</a>`;
+    bar.innerHTML = `<button class="btn btn-primary" type="button" data-order data-kind="project" data-item="a new project">Start a Project</button><a class="btn btn-ghost" data-sticky-mail href="mailto:">Email</a><a class="btn btn-ghost" data-sticky-call href="tel:" hidden>Call</a>`;
     document.body.appendChild(bar); document.body.classList.add("has-sticky-cta");
-    const cfg = AMI.cfg || window.AMI_CONFIG; if (cfg && cfg.contactEmail) bar.querySelector("[data-sticky-mail]").href = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Project inquiry")}`;
+    const cfg = AMI.cfg || window.AMI_CONFIG; if (cfg && cfg.contactPhone) { const c = bar.querySelector("[data-sticky-call]"); c.href = "tel:" + cfg.contactPhone; c.hidden = false; }
+    if (cfg && cfg.contactEmail) bar.querySelector("[data-sticky-mail]").href = `mailto:${cfg.contactEmail}?subject=${encodeURIComponent("Project inquiry")}`;
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sticky); else sticky();
 

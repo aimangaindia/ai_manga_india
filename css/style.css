@@ -396,7 +396,7 @@ details.acc .acc-body { padding: 0 24px 22px; } details.acc .acc-body p:last-chi
 @media (max-width: 760px) {
   .proof-list { grid-template-columns: repeat(2, 1fr); padding: 18px 0; }
   .sticky-cta { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(8, 10, 18, .94); backdrop-filter: blur(10px); border-top: 1px solid rgba(120, 160, 255, .25); }
-  .sticky-cta .btn { min-height: 46px; justify-content: center; } .sticky-cta .btn-primary { flex: 1; } .sticky-cta .btn-ghost { flex: 0 0 auto; }
+  .sticky-cta .btn { min-height: 46px; justify-content: center; white-space: nowrap; padding-left: 14px; padding-right: 14px; } .sticky-cta { gap: 8px; } .sticky-cta .btn-primary { flex: 1; } .sticky-cta .btn-ghost { flex: 0 0 auto; }
   body.has-sticky-cta { padding-bottom: 72px; } body.has-sticky-cta #totop { bottom: 84px; } body.has-sticky-cta .toast-wrap { bottom: 88px; }
   /* shorter homepage on phones */
   .svc-tile ul { display: none; }

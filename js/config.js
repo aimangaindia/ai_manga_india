@@ -9,6 +9,7 @@ window.AMI_CONFIG = {
 
   // ---- contact details: PLACEHOLDERS until you provide real ones ----
   contactEmail: "ai.mangaindia.in@gmail.com",
+  contactPhone: "+919075227089",          // shown only as a "Call" link (no WhatsApp). Set "" to hide.
   // ---- social media: paste your profile links below. A card + QR code appears for every link you fill in. ----
   // Leave url "" to hide a platform. `handle` is the text shown on the card (e.g. "@aimangaindia").
   // QR codes are generated automatically from the link. To use your own branded QR image instead,
