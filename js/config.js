@@ -19,6 +19,7 @@ window.AMI_CONFIG = {
     { id: "instagram", name: "Instagram", url: "https://www.instagram.com/ai.manga.india.in", handle: "@ai.manga.india.in", qrImage: "assets/images/qr/instagram-qr.png" },
     { id: "linkedin",  name: "LinkedIn",  url: "https://www.linkedin.com/in/faijan-shekh-059b9241b", handle: "Faijan Shekh", qrImage: "assets/images/qr/linkedin-qr.jpg" },
     { id: "facebook",  name: "Facebook",  url: "https://www.facebook.com/profile.php?id=61588187667972", handle: "AI MANGA INDIA", qrImage: "assets/images/qr/facebook-qr.jpg" },
+    { id: "whatsapp",  name: "WhatsApp",  url: "https://wa.me/919075227089?s=t", handle: "+91 90752 27089", qrImage: "assets/images/qr/whatsapp-qr.jpg" },
     { id: "xsocial",   name: "X (Twitter)", url: "", handle: "", qrImage: "" },
     { id: "telegram",  name: "Telegram",  url: "", handle: "", qrImage: "" },
     { id: "pinterest", name: "Pinterest", url: "", handle: "", qrImage: "" },

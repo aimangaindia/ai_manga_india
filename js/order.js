@@ -17,7 +17,7 @@
 
   AMI.orderModal = o => {
     o = { kind: "buy", item: "your project", price: "", url: location.href.split("#")[0], ...o };
-    const list = profiles(), msg = message(o), cfg = AMI.cfg;
+    const list = profiles().filter(p => p.id !== "whatsapp"), msg = message(o), cfg = AMI.cfg;
     if (!modal) {
       modal = document.createElement("div"); modal.className = "modal order-modal"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-labelledby", "order-h");
       document.body.appendChild(modal);
