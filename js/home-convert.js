@@ -43,7 +43,7 @@
   /* Home: packages with real prices, read from the same catalog as the service pages */
   AMI.onReady(() => {
     const box = document.getElementById("home-packages"); if (!box) return;
-    const want = ["manga-character-design", "digital-art"];
+    const want = ["graphic-design", "manga-character-design", "digital-art"];
     AMI.loadCatalog().then(cat => {
       const html = want.map(slug => {
         const s = cat.services.find(x => x.slug === slug); if (!s || !(s.packages || []).length) return "";

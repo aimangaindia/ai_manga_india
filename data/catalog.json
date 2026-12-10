@@ -490,7 +490,61 @@
           "kind": "custom-package"
         }
       ],
-      "packages": []
+      "packages": [
+        {
+          "tier": "Starter",
+          "title": "Social Starter",
+          "price": 999,
+          "features": [
+            "3 social media post designs"
+          ]
+        },
+        {
+          "tier": "Pro",
+          "title": "Creator Pro",
+          "price": 2499,
+          "features": [
+            "5 social media posts",
+            "2 story designs",
+            "2 YouTube thumbnails"
+          ]
+        },
+        {
+          "tier": "Premium",
+          "title": "Brand Identity Premium",
+          "price": 4999,
+          "features": [
+            "Logo concept",
+            "Colour palette",
+            "Typography selection",
+            "Business card design",
+            "3 social media templates"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "title": "Single YouTube thumbnail",
+          "price": "₹499"
+        },
+        {
+          "title": "Instagram post",
+          "price": "₹399"
+        },
+        {
+          "title": "Instagram Story",
+          "price": "₹299"
+        },
+        {
+          "title": "Promotional poster",
+          "price": "₹599"
+        },
+        {
+          "title": "Additional branding asset",
+          "price": "₹499 onwards"
+        }
+      ],
+      "packageAudience": "Target customers: YouTubers, Instagram creators, startups, local businesses and online brands."
     },
     {
       "slug": "digital-art",
