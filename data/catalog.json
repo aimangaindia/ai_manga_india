@@ -642,7 +642,57 @@
           "kind": "custom-package"
         }
       ],
-      "packages": []
+      "packages": [
+        {
+          "tier": "Basic",
+          "title": "Digital Art Basic",
+          "price": 799,
+          "features": [
+            "1 custom digital artwork",
+            "Simple composition"
+          ]
+        },
+        {
+          "tier": "Pro",
+          "title": "Digital Art Pro",
+          "price": 1999,
+          "features": [
+            "1 detailed illustration",
+            "Custom colours",
+            "Enhanced composition"
+          ]
+        },
+        {
+          "tier": "Premium",
+          "title": "Digital Art Premium",
+          "price": 3999,
+          "features": [
+            "1 cinematic illustration",
+            "Detailed environment",
+            "Character integration",
+            "Premium presentation"
+          ]
+        }
+      ],
+      "addons": [
+        {
+          "title": "Extra character",
+          "price": "₹499 onwards"
+        },
+        {
+          "title": "Detailed environment",
+          "price": "₹799 onwards"
+        },
+        {
+          "title": "Alternate colour version",
+          "price": "₹299"
+        },
+        {
+          "title": "Additional artwork variation",
+          "price": "₹499"
+        }
+      ],
+      "packageAudience": "Target customers: digital art collectors, authors, social media creators, streamers and people looking for custom artwork."
     },
     {
       "slug": "manga-character-design",
