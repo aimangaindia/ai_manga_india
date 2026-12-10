@@ -411,3 +411,20 @@ details.acc .acc-body { padding: 0 24px 22px; } details.acc .acc-body p:last-chi
 .home-pkg li strong { color: #fff; }
 @media (max-width: 960px) { .home-pkgs { grid-template-columns: 1fr; } }
 .pcard.top .pcard-media img { object-position: top center; }
+
+/* Packages page */
+.pk-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 36px; position: sticky; top: 76px; z-index: 20; padding: 10px 0; background: rgba(8,10,18,.92); backdrop-filter: blur(8px); }
+.pk-jump a { padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); color: var(--text-2, #A7ACBC); font-size: .92rem; }
+.pk-jump a:hover, .pk-jump a:focus-visible { color: #fff; border-color: #397BFF; }
+.pk-block { margin-bottom: 64px; scroll-margin-top: 140px; }
+.pk-sub { margin: 28px 0 12px; font-size: 1.05rem; }
+.pk-addons { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pk-addons li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 12px 16px; border: 1px solid rgba(255,255,255,.08); border-radius: 12px; background: var(--surface, #181B27); }
+.pk-samples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pk-samples a { display: block; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); font-size: .85rem; color: var(--text-2, #A7ACBC); }
+.pk-samples img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; display: block; }
+.pk-samples span { display: block; padding: 8px 10px; }
+.pk-how { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pk-how li { padding: 18px; border-radius: 14px; background: var(--surface, #181B27); border: 1px solid rgba(255,255,255,.08); display: grid; gap: 6px; color: var(--text-2, #A7ACBC); }
+.pk-how strong { color: #fff; }
+@media (max-width: 760px) { .pk-jump { top: 64px; flex-wrap: nowrap; overflow-x: auto; } .pk-jump a { white-space: nowrap; } .pk-samples, .pk-how { grid-template-columns: 1fr; } .pk-addons li { grid-template-columns: 1fr auto; } .pk-addons li .btn { grid-column: 1 / -1; } }
