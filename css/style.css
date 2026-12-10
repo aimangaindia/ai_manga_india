@@ -401,3 +401,12 @@ details.acc .acc-body { padding: 0 24px 22px; } details.acc .acc-body p:last-chi
   /* shorter homepage on phones */
   .svc-tile ul { display: none; }
 }
+
+/* Home: packages with starting prices */
+.home-pkgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 48px; }
+.home-pkg { background: var(--surface, #181B27); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 24px; }
+.home-pkg h3 { margin: 8px 0 14px; }
+.home-pkg ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; }
+.home-pkg li { display: flex; justify-content: space-between; gap: 12px; color: var(--text-2, #A7ACBC); border-bottom: 1px dashed rgba(255,255,255,.08); padding-bottom: 8px; }
+.home-pkg li strong { color: #fff; }
+@media (max-width: 760px) { .home-pkgs { grid-template-columns: 1fr; } }

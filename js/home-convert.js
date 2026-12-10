@@ -39,3 +39,19 @@
     document.querySelectorAll("[data-home-email]").forEach(a => { if (cfg.contactEmail) { a.href = AMI.gmail(cfg.contactEmail, "Project inquiry", ""); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = cfg.contactEmail; } });
   });
 })();
+
+  /* Home: packages with real prices, read from the same catalog as the service pages */
+  AMI.onReady(() => {
+    const box = document.getElementById("home-packages"); if (!box) return;
+    const want = ["manga-character-design", "digital-art"];
+    AMI.loadCatalog().then(cat => {
+      const html = want.map(slug => {
+        const s = cat.services.find(x => x.slug === slug); if (!s || !(s.packages || []).length) return "";
+        const prices = s.packages.map(p => p.price).filter(n => typeof n === "number");
+        const from = prices.length ? AMI.money(Math.min(...prices)) : "";
+        const tiers = s.packages.map(p => `<li><span>${AMI.esc(p.tier || p.title)}</span><strong>${typeof p.price === "number" ? AMI.money(p.price) : "Quote"}</strong></li>`).join("");
+        return `<article class="home-pkg reveal"><span class="eyebrow">${AMI.esc(s.title)}</span><h3>Packages from ${from}</h3><ul>${tiers}</ul><a class="btn btn-ghost btn-sm" href="/services/${s.slug}">See details and order</a></article>`;
+      }).join("");
+      if (html) { box.innerHTML = html; AMI.observeReveal(box); }
+    }).catch(() => {});
+  });
