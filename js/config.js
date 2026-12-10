@@ -8,6 +8,7 @@ window.AMI_CONFIG = {
   currency: "INR", locale: "en-IN",
 
   // ---- contact details: PLACEHOLDERS until you provide real ones ----
+  showTemplateStudio: false,              // temporarily hidden from menu, footer and home. Set true to show it again (also remove noindex in editor.html and add /editor.html to tools/build_pages.py static list)
   contactEmail: "ai.mangaindia.in@gmail.com",
   contactPhone: "+919075227089",          // used for the WhatsApp and Call buttons. Set "" to hide both.
   // ---- social media: paste your profile links below. A card + QR code appears for every link you fill in. ----

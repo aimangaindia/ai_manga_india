@@ -137,7 +137,7 @@ for s in S:
         urls.append(q)
 
 # ---- sitemap: static pages + generated pages
-static = ["/", "/portfolio.html", "/packages.html", "/editor.html", "/shop.html", "/about.html", "/contact.html", "/faq.html", "/privacy.html", "/terms.html", "/refund.html", "/license.html"]
+static = ["/", "/portfolio.html", "/packages.html", "/shop.html", "/about.html", "/contact.html", "/faq.html", "/privacy.html", "/terms.html", "/refund.html", "/license.html"]
 rows = "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in static[:1] + ["/services"] + static[1:] + [u for u in urls if u != "/services"])
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n")
 print(f"built {len(urls)} pages + sitemap ({SITE})")

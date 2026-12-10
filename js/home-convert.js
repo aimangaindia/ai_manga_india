@@ -55,3 +55,10 @@
       if (html) { box.innerHTML = html; AMI.observeReveal(box); }
     }).catch(() => {});
   });
+
+  /* Template Studio is hidden for now (config.showTemplateStudio). */
+  AMI.onReady(() => {
+    if ((AMI.cfg || window.AMI_CONFIG || {}).showTemplateStudio) return;
+    const h = document.getElementById("studio-h"); if (h) { const sec = h.closest("section"); if (sec) sec.hidden = true; }
+    document.querySelectorAll('a[href="editor.html"]').forEach(a => { if (a.closest(".hero-links")) { const n = a.previousSibling; if (n && n.nodeType === 3) n.textContent = n.textContent.replace(/\s*·\s*$/, ""); a.remove(); } });
+  });
