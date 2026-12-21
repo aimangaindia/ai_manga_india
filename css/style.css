@@ -428,3 +428,15 @@ details.acc .acc-body { padding: 0 24px 22px; } details.acc .acc-body p:last-chi
 .pk-how li { padding: 18px; border-radius: 14px; background: var(--surface, #181B27); border: 1px solid rgba(255,255,255,.08); display: grid; gap: 6px; color: var(--text-2, #A7ACBC); }
 .pk-how strong { color: #fff; }
 @media (max-width: 760px) { .pk-jump { top: 64px; flex-wrap: nowrap; overflow-x: auto; } .pk-jump a { white-space: nowrap; } .pk-samples, .pk-how { grid-template-columns: 1fr; } .pk-addons li { grid-template-columns: 1fr auto; } .pk-addons li .btn { grid-column: 1 / -1; } }
+
+/* Reviews */
+.rv-star-row { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+.rv-star-row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rv-star-row label { font-size: 2rem; line-height: 1; color: var(--text-3, #73798A); cursor: pointer; padding: 2px; }
+.rv-star-row label:hover, .rv-star-row label:hover ~ label, .rv-star-row input:checked ~ label { color: #FFC531; }
+.rv-star-row input:focus-visible + label { outline: 2px solid var(--cyan, #28D9FF); border-radius: 6px; }
+.review-modal .modal-dialog { max-width: 640px; max-height: 92vh; overflow: auto; padding: 28px; position: relative; }
+.review-modal .modal-x { position: absolute; top: 12px; right: 12px; }
+.field .check { display: flex; gap: 10px; align-items: flex-start; font: 400 .92rem var(--font-body, Inter, sans-serif); }
+.field .check input { width: auto; margin-top: 3px; }
+@media (max-width: 640px) { .review-modal .form-grid { grid-template-columns: 1fr; } }

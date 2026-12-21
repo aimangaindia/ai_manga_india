@@ -26,7 +26,6 @@
     }
 
     // 3) Real testimonials only: the section stays hidden until genuine ones are added in data.js
-    const t = document.getElementById("home-testimonials"); if (t && D.testimonials.length) t.hidden = false;
 
     // 4) Short FAQ, same answers as the FAQ page
     const fl = document.getElementById("home-faq-list");

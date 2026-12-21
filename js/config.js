@@ -32,6 +32,7 @@ window.AMI_CONFIG = {
   // While empty, forms validate and then offer a pre-filled email (mailto:) fallback; they never claim "sent".
   contactFormEndpoint: "",
   newsletterEndpoint: "",
+  reviewEndpoint: "",                            // "/api/review" once the e-mail settings are added in Vercel (reviews are e-mailed to you, never auto-published)
 
   // ---- shop ----
   // false = demo mode: products are samples, checkout shows a clear "payments not connected" state.

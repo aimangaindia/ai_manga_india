@@ -34,8 +34,8 @@
   function testimonials() {
     const box = AMI.$("#testimonials"); if (!box) return;
     if (!D.testimonials.length) { // honest empty state: sample layout is clearly labelled, no invented people or ratings
-      box.innerHTML = `<div class="testimonial-ph reveal"><h3>Client feedback coming soon</h3><p style="margin:12px 0 0">Verified reviews from real customers will appear here.</p></div>
-        <div class="testimonial-ph reveal"><h3>Worked with us?</h3><p>We only publish genuine feedback shared with permission.</p><a class="btn btn-ghost btn-sm" href="contact.html">Share your feedback</a></div>`;
+      box.innerHTML = `<div class="testimonial-ph reveal"><h3>Reviews coming soon</h3><p style="margin:12px 0 0">No reviews yet. Genuine reviews from real customers will appear here after we check them.</p></div>
+        <div class="testimonial-ph reveal"><h3>Worked with us or bought a product?</h3><p>Tell us how it went. We publish genuine reviews only, with your permission.</p><button class="btn btn-primary btn-sm" type="button" data-review>Write a review</button></div>`;
     } else box.innerHTML = D.testimonials.map(t => `<figure class="card reveal"><div class="stars" role="img" aria-label="${t.rating} out of 5">${"★".repeat(t.rating)}${"☆".repeat(5 - t.rating)}</div><blockquote style="margin:14px 0;color:var(--text-2)">“${AMI.esc(t.text)}”</blockquote><figcaption><strong>${AMI.esc(t.name)}</strong><br><small style="color:var(--text-3)">${AMI.esc(t.role || "")}${t.product ? " · " + AMI.esc(t.product) : ""}</small></figcaption></figure>`).join("");
     AMI.observeReveal(box);
   }

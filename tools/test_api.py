@@ -25,7 +25,7 @@ smtp=socketserver.ThreadingTCPServer(("127.0.0.1",0),SMTP); threading.Thread(tar
 def load(n):
     sp=importlib.util.spec_from_file_location(n,f"{API}/{n}.py"); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m.handler
 ports={}
-for i,n in enumerate(["health","inquiry","subscribe"]):
+for i,n in enumerate(["health","inquiry","subscribe","review"]):
     s=HTTPServer(("127.0.0.1",0),load(n)); threading.Thread(target=s.serve_forever,daemon=True).start(); ports[n]=s.server_address[1]
 import _common
 def call(n,body=None,method="POST",headers=None,raw=None,reset=True):
@@ -54,6 +54,9 @@ print("big",call("inquiry",raw=b"{"+b'"a":"'+b"x"*30000+b'"}'))
 print("not json ct",call("inquiry",raw=b"a=b",headers={"Content-Type":"text/plain"}))
 print("GET",call("inquiry",method="GET"))
 print("subscribe ok",call("subscribe",{"email":"fan@example.com"}),"bad",call("subscribe",{"email":"x"}))
+rv=dict(name="Asha",rating=5,text="Lovely character sheet, delivered as agreed.",consent=True,product="AI Digital Art & Illustration")
+print("review ok",call("review",rv),"no consent",call("review",dict(rv,consent=False)),"rating 9",call("review",dict(rv,rating=9)),"short",call("review",dict(rv,text="nice")),"bad product",call("review",dict(rv,product="Hack")))
+print("review inj",call("review",dict(rv,name="Evil\r\nBcc: v@x.com"))[0],"honeypot",call("review",dict(rv,company_website="x")))
 _common._hits.clear(); print("rate limit",[call("subscribe",{"email":f"a{i}@example.com"},reset=False)[0] for i in range(8)])
 print("mails captured",len(captured)); m=captured[0]; print("--- first mail ---\n"+"\n".join(m.split("\n")[:14]))
 inj=[c for c in captured if "Evil" in c][0]; print("--- injection mail headers ---\n"+"\n".join(inj.split("\n")[:8]), "\nBcc header present:", any(l.startswith("Bcc:") for l in inj.split("\n\n")[0].split("\n")))
