@@ -15,7 +15,7 @@ Environment variables (set them in Vercel -> Project -> Settings -> Environment 
   MAIL_FROM      optional From address (default: SMTP_USER)
   ALLOWED_ORIGINS optional comma list of extra site origins allowed to call the API (e.g. https://yourdomain.com)
 """
-import json, os, re, smtplib, ssl, time
+import hashlib, json, os, re, smtplib, ssl, time
 from email.message import EmailMessage
 from email.utils import formataddr
 from http.server import BaseHTTPRequestHandler
@@ -26,6 +26,10 @@ SERVICES = {
     "AI Digital Art & Illustration", "AI Manga, Anime & Character Design", "Custom Creative Services",
     "Creative Packages for Businesses & Content Creators", "Other",
 }
+REVIEW_SERVICES = [
+    "AI Video Production & Animation", "AI Video Advertising & Commercials", "Graphic Design & Visual Branding",
+    "Digital Art & Illustration", "AI Manga & Character Design", "Custom Creative Services", "Digital product",
+]
 EMAIL_RE = re.compile(r"^[^\s@<>\"',;]+@[^\s@<>\"',;]+\.[^\s@<>\"',;]{2,}$")
 URL_RE = re.compile(r"^https?://[^\s<>\"']+\.[^\s<>\"']+$")
 MAX_BODY = 20_000
@@ -81,6 +85,12 @@ def send_mail(subject, body, reply_to=None):
         raise ApiError(502, "delivery_failed", "The message could not be delivered. Please try again or email us directly.")
 
 
+def ip_hash(ip):
+    """Salted hash of the visitor IP (the raw IP is never stored)."""
+    salt = os.environ.get("REVIEW_SALT") or os.environ.get("ADMIN_TOKEN") or "ami"
+    return hashlib.sha256((salt + "|" + ip).encode()).hexdigest()[:32]
+
+
 def check_origin(headers):
     origin = headers.get("Origin") or ""
     if not origin: return  # non-browser or same-origin GET; the honeypot / validation still apply
@@ -113,6 +123,8 @@ def validate_inquiry(d):
 
 class JsonHandler(BaseHTTPRequestHandler):
     """Base class: JSON in / JSON out, CORS-less (same origin), no caching. Subclasses implement process(data)."""
+    RATE = (5, 600)  # (requests, seconds) per IP for POST; admin overrides it
+
     def _send(self, status, payload):
         raw = json.dumps(payload).encode()
         self.send_response(status)
@@ -134,10 +146,22 @@ class JsonHandler(BaseHTTPRequestHandler):
             if not isinstance(data, dict): raise ApiError(400, "invalid", "Invalid JSON.")
             if data.get("company_website"):  # honeypot filled: pretend success, send nothing
                 return self._send(200, {"ok": True})
-            rate_limit(self.client_ip())
+            rate_limit(self.client_ip(), *self.RATE)
             self._send(200, self.process(data))
         except ApiError as e:
             self._send(e.status, {"ok": False, "error": e.code, "message": e.message})
+        except Exception as e:
+            print("unhandled:", type(e).__name__, str(e)[:200])
+            self._send(500, {"ok": False, "error": "server_error", "message": "Something went wrong. Please try again."})
+
+    def query(self):
+        from urllib.parse import urlparse, parse_qs
+        return {k: v[0] for k, v in parse_qs(urlparse(self.path).query).items()}
+
+    def guard(self, fn):
+        """Runs fn() and sends its dict as JSON; ApiError / unexpected errors become clean JSON errors."""
+        try: self._send(200, fn())
+        except ApiError as e: self._send(e.status, {"ok": False, "error": e.code, "message": e.message})
         except Exception as e:
             print("unhandled:", type(e).__name__, str(e)[:200])
             self._send(500, {"ok": False, "error": "server_error", "message": "Something went wrong. Please try again."})
