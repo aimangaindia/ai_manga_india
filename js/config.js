@@ -32,7 +32,9 @@ window.AMI_CONFIG = {
   // While empty, forms validate and then offer a pre-filled email (mailto:) fallback; they never claim "sent".
   contactFormEndpoint: "",
   newsletterEndpoint: "",
-  reviewEndpoint: "",                            // "/api/review" once the e-mail settings are added in Vercel (reviews are e-mailed to you, never auto-published)
+  reviewEndpoint: "/api/review",                 // saves a PENDING review in the database (needs Supabase env vars) and/or e-mails you. Answers 503 until configured: the site then says so honestly
+  reviewsEndpoint: "/api/reviews",               // public list of APPROVED reviews + rating stats
+  reportEndpoint: "/api/review_report",          // visitors can report a review
 
   // ---- shop ----
   // false = demo mode: products are samples, checkout shows a clear "payments not connected" state.

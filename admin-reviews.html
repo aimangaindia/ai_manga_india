@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review admin | AI MANGA INDIA</title>
+<meta name="description" content="Read approved customer reviews of AI MANGA INDIA, filter by service or rating, and share your own experience. Only genuine, moderated feedback is published.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#080A12">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/services.css">
+<link rel="stylesheet" href="css/animations.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<noscript><p style="padding:16px;background:#151A2B;color:#fff;text-align:center">JavaScript is needed for the menu, shop and cart. <a href="index.html" style="text-decoration:underline">Home</a> · <a href="portfolio.html" style="text-decoration:underline">Portfolio</a> · <a href="/services" style="text-decoration:underline">Services</a> · <a href="shop.html" style="text-decoration:underline">Shop</a> · <a href="contact.html" style="text-decoration:underline">Contact</a></p></noscript>
+
+<main id="main" class="adm">
+<div class="container">
+  <header class="adm-head"><a class="brand" href="index.html"><img src="assets/logos/logo-mark.svg" alt="" width="34" height="34"><span class="brand-text">AI MANGA<small>REVIEW ADMIN</small></span></a><button class="btn btn-ghost btn-sm" type="button" id="adm-lock" hidden>Lock</button></header>
+  <form class="adm-login card" id="adm-login" autocomplete="off"><h1>Review admin</h1><p class="muted">Enter your admin key (the <code>ADMIN_TOKEN</code> you set in Vercel). It stays in this browser tab only and is cleared when you close it.</p>
+    <div class="field"><label for="adm-key">Admin key</label><input id="adm-key" type="password" autocomplete="off" required></div><div class="form-status" id="adm-login-status" role="status" aria-live="polite"></div><button class="btn btn-primary" type="submit" style="margin-top:12px">Unlock</button></form>
+  <section id="adm-app" hidden>
+    <div class="chips" id="adm-tabs" role="group" aria-label="Status"></div>
+    <div class="adm-filters"><label class="rv-ctl"><span>Service</span><select class="control" id="adm-service"><option value="">All services</option></select></label>
+      <label class="rv-ctl"><span>Stars</span><select class="control" id="adm-rating"><option value="0">All</option><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+      <label class="rv-ctl grow"><span>Search name</span><input class="control" id="adm-q" type="search" maxlength="40" placeholder="Customer name"></label></div>
+    <div class="form-status" id="adm-status" role="status" aria-live="polite"></div>
+    <div id="adm-list"></div>
+    <div class="adm-pager"><button class="btn btn-ghost btn-sm" type="button" id="adm-prev">Previous</button><span id="adm-page"></span><button class="btn btn-ghost btn-sm" type="button" id="adm-next">Next</button></div>
+  </section>
+</div></main>
+<script src="js/config.js" defer></script>
+<script src="js/data.js" defer></script>
+<script src="js/icons.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/admin-reviews.js" defer></script>
+</body>
+</html>
