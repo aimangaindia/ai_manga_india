@@ -20,6 +20,11 @@
       "source": "/account.html",
       "destination": "/shop.html",
       "permanent": false
+    },
+    {
+      "source": "/reviews",
+      "destination": "/reviews.html",
+      "permanent": false
     }
   ],
   "rewrites": [

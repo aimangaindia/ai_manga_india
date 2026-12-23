@@ -106,9 +106,12 @@ show(`<section class="svc-hero"><div class="container">${crumbs([["Home", "index
         <p style="font-size:.85rem;color:var(--text-3);margin-top:18px">Portfolio entries are clearly labelled as personal concepts, fan-made series scenes or client projects.</p></div></section>` : ""}
       <section class="section" style="padding:64px 0"><div class="container two-col"><div><div class="block-title"><h2>What we need from you</h2></div><ul class="req-list">${s.requirements.map(r => `<li>${ic("check")}<span>${esc(r)}</span></li>`).join("")}</ul></div>
         <div>${faqBlock(s.faqs)}</div></div></section>
+      <section class="section" id="svc-reviews" style="padding:56px 0 24px"><div class="container"><div class="block-title"><h2>What clients say about this service</h2><a class="btn btn-ghost btn-sm" href="reviews.html?service=${encodeURIComponent(s.title)}">All reviews</a></div>
+        <div class="grid grid-3" id="svc-reviews-grid"></div><div class="center mt-3"><button class="btn btn-primary btn-sm" type="button" data-review data-service="${esc(s.title)}">Write a review</button></div></div></section>
       <section class="section alt" style="padding:56px 0"><div class="container">${ctaBand(s, "Have a custom project in mind?", `Tell us about your ${s.title.toLowerCase()} idea. We'll reply with questions or a written proposal.`)}</div></section>
       <section class="section" style="padding:56px 0 72px"><div class="container">${relatedServices(cat, s)}
         <p style="margin-top:28px">Questions? Email <a style="text-decoration:underline" href="mailto:${esc(AMI.cfg.contactEmail)}">${esc(AMI.cfg.contactEmail)}</a> or use the <a style="text-decoration:underline" href="contact.html">contact form</a>.</p></div></section>`);
+    if (AMI.reviews) AMI.reviews.preview(document.getElementById("svc-reviews-grid"), { service: s.title, limit: 3, emptyHTML: `<p class="muted" style="grid-column:1/-1">No reviews for this service yet. Reviews appear here only after we check and approve them.</p>` });
   }
 
   /* ---------- /product/<slug> ---------- */
