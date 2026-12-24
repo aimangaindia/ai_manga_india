@@ -11,7 +11,8 @@
 
   const LINKS = [
     ["Home", "index.html", ["index.html", ""]], ["Portfolio", "portfolio.html", ["portfolio.html"]], ["Services", "/services", ["services"]], ["Packages", "packages.html", ["packages.html"]],
-    ["Digital Shop", "shop.html", ["shop.html", "product.html", "cart.html", "checkout.html"]], ...(((AMI.cfg || window.AMI_CONFIG || {}).showTemplateStudio) ? [["Template Studio", "editor.html", ["editor.html"]]] : []), ["About", "about.html", ["about.html"]], ["Contact", "contact.html", ["contact.html"]]
+    ["Digital Shop", "shop.html", ["shop.html", "product.html", "cart.html", "checkout.html"]],
+    ["Reviews", "reviews.html", ["reviews.html"]], ...(((AMI.cfg || window.AMI_CONFIG || {}).showTemplateStudio) ? [["Template Studio", "editor.html", ["editor.html"]]] : []), ["About", "about.html", ["about.html"]], ["Contact", "contact.html", ["contact.html"]]
   ];
   const current = ([, , m]) => (m.includes(page) ? ' aria-current="page"' : "");
 
@@ -30,7 +31,7 @@
       </div></div></header>
     <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
       ${LINKS.map(l => `<a class="m-link" href="${l[1]}"${current(l)}>${l[0]}</a>`).join("")}
-      <a class="m-link" href="faq.html">FAQ</a><a class="m-link" href="account.html">My Account</a>
+      <a class="m-link" href="faq.html"${page === "faq.html" ? ' aria-current="page"' : ""}>FAQ</a>
       <a class="btn btn-primary" href="contact.html" data-order data-kind="project" data-item="a new project">Start a Project</a>
       <div class="socials" style="margin-top:24px">${socialLinks()}</div>
     </div>
